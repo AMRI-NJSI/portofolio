@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amrush Istogu — Zhvillues Software</title>
+<style>
+:root{--bg:#f6f7fb;--fg:#12141c;--mut:#5b6072;--card:#ffffffcc;--bd:#12141c1a;--a:#5b4bff;--b:#00b3a4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07080f;--fg:#eef0fa;--mut:#9aa0b8;--card:#12142188;--bd:#ffffff1a;--a:#8b7bff;--b:#2de2cf;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07080f;--fg:#eef0fa;--mut:#9aa0b8;--card:#12142188;--bd:#ffffff1a;--a:#8b7bff;--b:#2de2cf;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;backdrop-filter:blur(14px);background:var(--card);border-bottom:1px solid var(--bd)}
+nav b{font-size:1.1rem;letter-spacing:.5px}nav b span{color:var(--a)}
+nav div{display:flex;gap:22px;align-items:center}
+nav a{color:var(--mut);text-decoration:none;font-size:.92rem;transition:.2s}nav a:hover{color:var(--fg)}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:10px;padding:6px 10px;font-size:1rem}
+section{max-width:1100px;margin:auto;padding:90px 5vw}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-block;width:fit-content;padding:6px 14px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--mut);font-size:.85rem}
+.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);margin-right:8px;box-shadow:0 0 10px var(--b)}
+h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.05;margin:22px 0;letter-spacing:-2px}
+.g{background:linear-gradient(110deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:620px;color:var(--mut);font-size:1.15rem}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:600;transition:.25s}
+.p{background:linear-gradient(110deg,var(--a),var(--b));color:#fff}.p:hover{transform:translateY(-3px);box-shadow:0 10px 30px #5b4bff55}
+.s{border:1px solid var(--bd);color:var(--fg);background:var(--card)}.s:hover{transform:translateY(-3px)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:10px;letter-spacing:-1px}
+.sub{color:var(--mut);margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{padding:26px;border:1px solid var(--bd);border-radius:20px;background:var(--card);backdrop-filter:blur(10px);transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);border-color:var(--a)}
+.card h3{margin-bottom:8px;font-size:1.2rem}.card p{color:var(--mut);font-size:.95rem}
+.ic{font-size:1.8rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:.78rem;padding:4px 11px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin-top:40px}
+.stats div{text-align:center;padding:22px;border:1px solid var(--bd);border-radius:18px;background:var(--card)}
+.stats b{display:block;font-size:2.2rem}.stats span{color:var(--mut);font-size:.85rem}
+.bars div{margin-bottom:18px}.bars label{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:6px}
+.bar{height:8px;border-radius:9px;background:var(--bd);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start}
+form{display:grid;gap:14px;max-width:560px}
+input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--a)}
+#ok{color:var(--b);min-height:1.4em}
+footer{text-align:center;padding:40px 5vw;color:var(--mut);border-top:1px solid var(--bd);font-size:.9rem}
+.rv{opacity:0;transform:translateY(30px);transition:1s}.rv.on{opacity:1;transform:none}
+@media(max-width:700px){nav div a{display:none}}
+@media print{#bg,nav{display:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<nav><b>Amrush<span>.</span>codes</b><div><a href="#rreth">Rreth meje</a><a href="#aftesi">Aftësi</a><a href="#projekte">Projekte</a><a href="#kontakt">Kontakt</a><button id="th" aria-label="Ndrysho temën">◐</button></div></nav>
+
+<section class="hero">
+<span class="tag"><i></i>Student i Shkencave Kompjuterike · Në dispozicion për praktikë</span>
+<h1>Përshëndetje, jam<br><span class="g">Amrush Istogu</span></h1>
+<p class="lead">Ndërtoj faqe dhe aplikacione moderne, nga ndërfaqja e bukur deri te backend-i i fortë. Më pëlqen kodi i pastër, dizajni i menduar mirë dhe produktet që funksionojnë vërtet.</p>
+<div class="cta"><a class="btn p" href="#projekte">Shiko projektet</a><a class="btn s" href="#kontakt">Më kontakto</a></div>
+</section>
+
+<section id="rreth" class="rv">
+<h2>Rreth meje</h2><p class="sub">Një zhvillues në rritje me ambicie të madhe.</p>
+<div class="two">
+<p style="color:var(--mut);font-size:1.05rem">Jam student i vitit të dytë në Shkenca Kompjuterike (Bachelor). Po ndërtoj themele të forta me Python, Java dhe SQL, ndërsa praktikoj çdo ditë me projekte reale: faqe interneti, aplikacione dhe bot-e. Synimi im është të punoj si zhvillues full-stack dhe të krijoj produkte që njerëzit i përdorin me kënaqësi.</p>
+<div class="stats">
+<div><b data-n="5">0</b><span>Projekte kryesore</span></div>
+<div><b data-n="3">0</b><span>Gjuhë programimi në fokus</span></div>
+<div><b data-n="2">0</b><span>Gjuhë: Shqip &amp; Anglisht</span></div>
+</div></div>
+</section>
+
+<section id="aftesi" class="rv">
+<h2>Aftësitë</h2><p class="sub">Teknologjitë me të cilat punoj dhe po mësoj.</p>
+<div class="two">
+<div class="bars" id="bars"></div>
+<div class="grid">
+<div class="card"><div class="ic">🎨</div><h3>Frontend</h3><p>Ndërfaqe responsive, animacione dhe përvojë e përsosur përdoruesi.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span></div></div>
+<div class="card"><div class="ic">⚙️</div><h3>Backend</h3><p>API, logjikë biznesi dhe baza të dhënash të sigurta.</p><div class="chips"><span>Node.js</span><span>Python</span><span>Java</span><span>SQL</span></div></div>
+</div></div>
+</section>
+
+<section id="projekte" class="rv">
+<h2>Projektet</h2><p class="sub">Disa nga punët e mia më të fundit.</p>
+<div class="grid">
+<div class="card"><div class="ic">🚗</div><h3>Aurelia Car Rental</h3><p>Faqe luksoze për qiradhënie makinash me sistem rezervimi dhe dizajn modern.</p><div class="chips"><span>Frontend</span><span>Booking</span></div></div>
+<div class="card"><div class="ic">💪</div><h3>GetFIT</h3><p>Faqe profesionale fitnesi me programe, plane stërvitjeje dhe lidhje me bazë të dhënash.</p><div class="chips"><span>Web</span><span>Database</span></div></div>
+<div class="card"><div class="ic">🍲</div><h3>Menaxhimi i Recetave</h3><p>Aplikacion në Kotlin me klasat Recipe, Ingredient, Category dhe RecipeManager.</p><div class="chips"><span>Kotlin</span><span>OOP</span></div></div>
+<div class="card"><div class="ic">🤖</div><h3>AI-Shqiptar</h3><p>Projekt me inteligjencë artificiale i menduar për përdoruesit shqipfolës.</p><div class="chips"><span>AI</span><span>Shqip</span></div></div>
+</div>
+</section>
+
+<section id="kontakt" class="rv">
+<h2>Të punojmë bashkë?</h2><p class="sub">Shkruaj një mesazh dhe do të përgjigjem sa më shpejt.</p>
+<form id="f"><input id="n" placeholder="Emri yt" required><input id="e" type="email" placeholder="Email-i yt" required><textarea id="m" rows="5" placeholder="Mesazhi" required></textarea><button class="btn p" style="border:0;font-size:1rem">Dërgo mesazhin</button><div id="ok"></div></form>
+</section>
+
+<footer>© <span id="y"></span> Amrush Istogu · amrushistogu.codes</footer>
+
+<script>
+(function(){
+var sk=[["Python",75],["Java",70],["SQL",70],["JavaScript",72],["Kotlin",60],["HTML / CSS",85]],b=document.getElementById("bars");
+sk.forEach(function(s){var d=document.createElement("div");d.innerHTML="<label><span>"+s[0]+"</span><span>"+s[1]+"%</span></label><div class='bar'><i data-w='"+s[1]+"'></i></div>";b.appendChild(d)});
+document.getElementById("y").textContent=new Date().getFullYear();
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");x.target.querySelectorAll(".bar i").forEach(function(i){i.style.width=i.dataset.w+"%"});x.target.querySelectorAll("[data-n]").forEach(function(c){var t=+c.dataset.n,k=0,iv=setInterval(function(){c.textContent=++k;if(k>=t)clearInterval(iv)},200)});io.unobserve(x.target)}})},{threshold:.2});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+document.getElementById("th").onclick=function(){var r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark"};
+document.getElementById("f").onsubmit=function(e){e.preventDefault();document.getElementById("ok").textContent="Faleminderit, "+document.getElementById("n").value+"! Mesazhi u pranua.";this.reset()};
+var c=document.getElementById("bg"),x=c.getContext("2d"),P=[],W,H,mx=-999,my=-999;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
+addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY});
+for(var i=0;i<70;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4});
+function col(){return getComputedStyle(document.documentElement).getPropertyValue("--a").trim()||"#8b7bff"}
+(function loop(){x.clearRect(0,0,W,H);var cl=col();x.fillStyle=cl;x.strokeStyle=cl;
+P.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+var dx=p.x-mx,dy=p.y-my,dm=Math.sqrt(dx*dx+dy*dy);if(dm<120){p.x+=dx/dm*1.5;p.y+=dy/dm*1.5}
+x.globalAlpha=.7;x.beginPath();x.arc(p.x,p.y,1.8,0,6.3);x.fill();
+for(var j=i+1;j<P.length;j++){var q=P[j],a=p.x-q.x,e=p.y-q.y,d=Math.sqrt(a*a+e*e);if(d<130){x.globalAlpha=(1-d/130)*.25;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>
