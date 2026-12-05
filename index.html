@@ -96,6 +96,18 @@ h1 span:nth-child(2)>em{color:transparent;-webkit-text-stroke:1.5px var(--w);ani
 .dd li span:first-child{font-family:var(--m);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--w4);padding-top:3px}
 .dd li span:last-child{text-align:right}
 @media(max-width:860px){.dg{grid-template-columns:1fr}.dv{min-height:240px}.nd{padding:9px 11px}}
+/* gate */
+.gt{position:fixed;inset:0;z-index:100;background:var(--k);display:grid;place-items:center;padding:24px;transition:opacity .7s,visibility .7s}
+.gt[hidden]{display:none}.gt.off{opacity:0;visibility:hidden}
+.gt form{width:min(440px,100%);display:grid;gap:20px}
+.gt .gh{font-weight:700;font-size:clamp(2.4rem,9vw,4.2rem);line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
+.gt .gh em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--w)}
+.gt input{width:100%;background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--w4);color:var(--w);font-family:var(--m);font-size:1.1rem;padding:14px 0;letter-spacing:.2em}
+.gt input:focus{outline:0;border-color:var(--w)}
+.gt button{cursor:pointer;background:transparent;color:var(--w);width:fit-content}
+.gt button.f{background:var(--n)}.gt button.f:hover{color:var(--k)}
+#ge{min-height:1.4em;color:var(--w7)}
+.sh{animation:shk .4s}@keyframes shk{20%{transform:translateX(-10px)}60%{transform:translateX(10px)}}
 /* journey */
 .jr{list-style:none;padding:0;margin-left:clamp(0px,10vw,170px);border-left:1px solid var(--w1)}
 .jr li{position:relative;padding:0 0 clamp(40px,6vw,80px) clamp(24px,4vw,56px)}
@@ -129,6 +141,16 @@ main,footer{margin-left:0}footer{padding-bottom:90px}
 </style>
 </head>
 <body>
+<div class="gt" id="gate" role="dialog" aria-modal="true" aria-label="Qasje e mbrojtur">
+<form id="gf" autocomplete="off">
+<span class="mono">Amrush Istogu / Portfolio</span>
+<div class="gh">Qasje <em>e mbrojtur</em></div>
+<label class="mono" for="gp">Fjalëkalimi</label>
+<input id="gp" type="password" autocomplete="current-password" required>
+<button class="b f" type="submit">Hyr →</button>
+<div id="ge" class="mono" role="alert"></div>
+</form>
+</div>
 <a class="skip" href="#about">Kalo te përmbajtja</a>
 <nav aria-label="Navigimi kryesor">
 <a class="lg" href="#hero">A/I</a>
@@ -258,6 +280,15 @@ dt.scrollTop=0;dt.classList.add("on");dt.setAttribute("aria-hidden","false");ine
 function closeD(){dt.classList.remove("on");dt.setAttribute("aria-hidden","true");inert(false);if(last)last.focus()}
 dt.querySelector(".cl").addEventListener("click",closeD);
 addEventListener("keydown",function(e){if(e.key==="Escape"&&dt.classList.contains("on"))closeD()});
+var HASH="6f334c1c629ea80b103763798b529da031c4f257c2c4e457617457c8d3626322",gate=document.getElementById("gate"),gf=document.getElementById("gf"),gp=document.getElementById("gp"),ge=document.getElementById("ge"),fails=0,busy=false;
+function lock(on){["main","nav","footer"].forEach(function(q){document.querySelector(q).inert=on});document.documentElement.style.overflow=on?"hidden":""}
+function sha(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(v){return("0"+v.toString(16)).slice(-2)}).join("")})}
+var was=false;try{was=sessionStorage.getItem("ai_ok")==="1"}catch(e){}
+if(was){gate.hidden=true}else{lock(true);gp.focus()}
+gf.addEventListener("submit",function(e){e.preventDefault();if(busy)return;busy=true;
+sha("ai:"+gp.value).then(function(h){if(h===HASH){try{sessionStorage.setItem("ai_ok","1")}catch(e){}gate.classList.add("off");lock(false);setTimeout(function(){gate.hidden=true},700);busy=false}
+else{fails++;ge.textContent="Fjalëkalimi është i gabuar.";gf.classList.remove("sh");void gf.offsetWidth;gf.classList.add("sh");gp.value="";setTimeout(function(){busy=false},Math.min(fails,5)*500)}})
+.catch(function(){ge.textContent="Ky shfletues nuk e mbështet verifikimin.";busy=false})});
 /* 0/1 sphere */
 var c=document.getElementById("cv"),x=c.getContext("2d"),W,H,P=[],N=260,ry=0,mx=0,my=0,tx=0,ty=0;
 function rs(){var d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}rs();addEventListener("resize",rs);
